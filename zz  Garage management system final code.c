@@ -523,6 +523,8 @@ void viewProfile(struct User u) {
     printf("============================================\n");
 }
 
+//anik
+
 void changePassword(struct User *u) {
     char oldP[30], oldH[65], newP[30], newP2[30], newH[65];
     printf("\n--- CHANGE PASSWORD ---\n");
@@ -726,6 +728,7 @@ void viewMyBookings(int userId) {
     if (!found) printf("No bookings found.\n");
     freeBookings(head);
 }
+}
 //sadakuzzaman
 void saveReceiptTxt(struct Booking b) {
     char filename[50];
@@ -735,6 +738,8 @@ void saveReceiptTxt(struct Booking b) {
         printf("[Error] Could not create receipt file!!!!!!\n");
         return;
     }
+
+    
 fprintf(fp, "================= SERVICE RECEIPT =================\n");
 fprintf(fp, "Booking ID   : %d\n", b.bookingId);
 fprintf(fp, "Customer     : %s\n", b.customerName);
