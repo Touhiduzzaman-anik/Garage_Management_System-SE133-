@@ -780,11 +780,10 @@ void payBill(int userId) {
     if (!found) printf("[Error] Booking ID not found!!!!\n");
     freeBookings(head);
 }
+//sadakuzzaman
 void giveFeedback(struct User u) {
     printf("\nEnter Completed Booking ID: ");
-    int id;
-    scanf("%d", &id);
-
+    int id; scanf("%d", &id);
     struct BookingNode *head = loadBookings();
     struct BookingNode *curr = head;
     int ok = 0;
@@ -796,21 +795,18 @@ void giveFeedback(struct User u) {
         curr = curr->next;
     }
     freeBookings(head);
-
     if (!ok) {
-        printf("[Error] Only your Completed bookings can be rated!\n");
+        printf("[Error] Only your Completed bookings can be rated!!!!\n");
         return;
     }
-
     int rating;
     char comment[100];
     printf("Rating (1-5): ");
     scanf("%d", &rating);
-    if (rating < 1) rating = 1;
+    if (rating < 1) rating = 1;//error check
     if (rating > 5) rating = 5;
     printf("Short Comment (use _): ");
     scanf("%99s", comment);
-
     FILE *fp = fopen("feedbacks.txt", "a");
     if (fp != NULL) {
         fprintf(fp, "%d %s %d %s\n", id, u.name, rating, comment);
@@ -818,7 +814,6 @@ void giveFeedback(struct User u) {
         printf("[Thank You] Feedback saved!\n");
     }
 }
-
 void customerMenu(struct User u) {
     int ch;
     while (1) {
