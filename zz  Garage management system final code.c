@@ -68,19 +68,17 @@ struct Feedback {
 };
 
 // ==================== SECURITY & VALIDATION FUNCTIONS ====================
-
 void hashPassword(const char *plain, char *outHash)
 {
- unsigned long h1 = 5381;
-    unsigned long h2 = 2166136261u;
-    int i;
-    for (i = 0; plain[i] != '\0'; i++) {
-        h1 = ((h1 << 5) + h1) ^ (unsigned char)plain[i];
-        h2 = (h2 ^ (unsigned char)plain[i]) * 16777619u;
-    }
-    sprintf(outHash, "$GMS$%08lx$%08lx", h1 & 0xFFFFFFFF, h2 & 0xFFFFFFFF);
+unsigned long h1 = 5381;
+unsigned long h2 = 2166136261u;
+int i;
+for (i = 0; plain[i] != '\0'; i++) {
+h1 = ((h1 << 5) + h1) ^ (unsigned char)plain[i];
+h2 = (h2 ^ (unsigned char)plain[i]) * 16777619u;
 }
-
+sprintf(outHash, "$GMS$%08lx$%08lx", h1 & 0xFFFFFFFF, h2 & 0xFFFFFFFF);
+}
 
 
 int isOnlyDigits(const char *s) {
@@ -730,7 +728,6 @@ void viewMyBookings(int userId) {
     if (!found) printf("No bookings found.\n");
     freeBookings(head);
 }
-}
 //sadakuzzaman
 void saveReceiptTxt(struct Booking b) {
     char filename[50];
@@ -860,15 +857,19 @@ printf("\n--- MY ASSIGNED JOBS ---\n");
 while (curr != NULL) {
     if (curr->data.mechanicId == mechId) {
     found = 1;
-     printf("ID: %d | Customer: %s | %s (%s)\n",
-         curr->data.bookingId, curr->data.customerName,
-         curr->data.vehicleModel, curr->data.vehiclePlate);
-         printf("Service: %s | Problem: %s | Status: %s\n",
-                   curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
-          printf("------------------------------------------------\n");
-        }
-      curr = curr->next;
- }
+        printf("ID: %d | Customer: %s | %s (%s)\n",
+                curr->data.bookingId, curr->data.customerName,
+                curr->data.vehicleModel, curr->data.vehiclePlate);
+
+        printf("Service: %s | Problem: %s | Status: %s\n",
+                curr->data.serviceName, curr->data.problem,
+                getStatusText(curr->data.status));
+
+        printf("------------------------------------------------\n");
+    }
+
+    curr = curr->next;
+}
  if (!found) printf("No jobs assigned.\n");
  freeBookings(head);
   }
@@ -877,32 +878,32 @@ while (curr != NULL) {
 void updateJobStatus(int mechId) {
 struct BookingNode *head = loadBookings();
 printf("\nEnter Assigned Booking ID: ");
-int id;
+ int id;
 scanf("%d", &id);
 
-struct BookingNode *curr = head;
+ struct BookingNode *curr = head;
 int found = 0;
-    while (curr != NULL) {
-      if (curr->data.bookingId == id && curr->data.mechanicId == mechId) {
-        found = 1;
-       printf("New Status (3 = Working, 4 = Completed): ");
-       int st;
-       scanf("%d", &st);
-       if (st == 3 || st == 4) {
-      curr->data.status = st;
-      saveBookingsToFile(head);
-       printf("[Success] Status updated!\n");
-         } 
-         else {
+while (curr != NULL) {
+     if (curr->data.bookingId == id && curr->data.mechanicId == mechId) {
+         found = 1;
+         printf("New Status (3 = Working, 4 = Completed): ");
+         int st;
+         scanf("%d", &st);
+        if (st == 3 || st == 4) {
+             curr->data.status = st;
+          saveBookingsToFile(head);
+             printf("[Success] Status updated!\n");
+        } else {
               printf("[Error] Invalid status!\n");
-      }
-          break;
+        }
+        break;
     }
-    curr = curr->next;
-    }
-    if (!found) printf("[Error] Job not found under your ID!\n");
-    freeBookings(head);
+curr = curr->next;
 }
+if (!found) printf("[Error] Job not found under your ID!\n");
+freeBookings(head);
+}
+
 
 void addPartsToJob(int mechId) {
     struct PartNode *pHead = loadParts();
