@@ -1166,33 +1166,30 @@ void hireStaff() {
     }
     freeUsers(head);
 }
-
+//sadakuzzaman
 void viewUsersByRole(int targetRole) {
-    struct UserNode *head = loadUsers();
-    struct UserNode *curr = head;
-    int found = 0;
-
-    if (targetRole == 2) printf("\n================ ALL MANAGERS ================\n");
-    else if (targetRole == 3) printf("\n================ ALL MECHANICS ================\n");
-    else if (targetRole == 4) printf("\n================ ALL CUSTOMERS ================\n");
-
-    while (curr != NULL) {
-        if (curr->data.role == targetRole) {
-            found = 1;
-            printf("ID: %d | Name: %s | Phone: %s | NID: %s | Status: %s\n",
-                   curr->data.id, curr->data.name, curr->data.phone,
-                   curr->data.nid, curr->data.isActive ? "Active" : "Blocked");
-            if (targetRole == 4) {
-                printf("   -> Vehicle: %s - %s (%s) | Address: %s\n",
-                       curr->data.vehicleType, curr->data.vehicleModel,
-                       curr->data.vehiclePlate, curr->data.address);
+struct UserNode *head = loadUsers();
+struct UserNode *curr = head;
+int found = 0;
+if (targetRole == 2) printf("\n================ ALL MANAGERS ================\n");
+else if (targetRole == 3) printf("\n================ ALL MECHANICS ================\n");
+else if (targetRole == 4) printf("\n================ ALL CUSTOMERS ================\n");
+while (curr != NULL) {
+ if (curr->data.role == targetRole) {
+     found = 1;
+      printf("ID: %d | Name: %s | Phone: %s | NID: %s | Status: %s\n",
+    curr->data.id, curr->data.name, curr->data.phone,
+       curr->data.nid, curr->data.isActive ? "Active" : "Blocked");
+  if (targetRole == 4) {
+         printf("   -> Vehicle: %s - %s (%s) | Address: %s\n",
+           curr->data.vehicleType, curr->data.vehicleModel,
+     curr->data.vehiclePlate, curr->data.address);
             }
-            printf("------------------------------------------------\n");
+    printf("------------------------------------------------\n");
         }
         curr = curr->next;
     }
-
-    if (!found) printf("No records found!\n");
+ if (!found) printf("No records found!!!\n");
     freeUsers(head);
 }
 
