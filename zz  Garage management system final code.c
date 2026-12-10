@@ -502,7 +502,7 @@ void registerCustomer() {
     }
     freeUsers(head);
 }
-
+//anik
 
 void viewProfile(struct User u) {
     printf("\n================ MY PROFILE ================\n");
