@@ -976,21 +976,20 @@ void employeeMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
+//sadakuzzamn
 // ==================== MANAGER & OWNER MODULES ====================
-
 void viewAllBookings() {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    printf("\n--- ALL BOOKINGS ---\n");
-    while (curr != NULL) {
+ struct BookingNode *head =loadBookings();
+struct BookingNode *curr = head;
+    printf("\n---- ALL BOOKINGS ----\n");
+while (curr != NULL) {
         printf("ID: %d | Customer: %s | %s (%s) | Mech: %s | Status: %s | Bill: %.2f\n",
-               curr->data.bookingId, curr->data.customerName, curr->data.vehicleType,
-               curr->data.vehiclePlate, curr->data.mechanicName,
-               getStatusText(curr->data.status), curr->data.serviceBill + curr->data.partsBill);
+         curr->data.bookingId, curr->data.customerName, curr->data.vehicleType,
+       curr->data.vehiclePlate, curr->data.mechanicName,
+      getStatusText(curr->data.status), curr->data.serviceBill + curr->data.partsBill);
         curr = curr->next;
     }
-    freeBookings(head);
+ freeBookings(head);
 }
 
 void approveAndAssign() {
