@@ -351,7 +351,7 @@ void aboutUs() {
 }
 
 // ==================== AUTH & PROFILE FUNCTIONS ====================
-//sowrav
+//maruf
 int loginUser(struct User *loggedIn) {
     char uname[30], pass[30], hashed[65];
     printf("\n--- PORTAL LOGIN ---\n");
