@@ -722,29 +722,30 @@ void viewMyBookings(int userId) {
     if (!found) printf("No bookings found.\n");
     freeBookings(head);
 }
-
+//sadakuzzaman
 void saveReceiptTxt(struct Booking b) {
-    char fileName[40];
-    sprintf(fileName, "Receipt_%d.txt", b.bookingId);
-    FILE *fp = fopen(fileName, "w");
-    if (fp == NULL) return;
-
-    float total = b.serviceBill + b.partsBill;
-    fprintf(fp, "========================================\n");
-    fprintf(fp, "       APEX ONLINE GARAGE RECEIPT\n");
-    fprintf(fp, "========================================\n");
-    fprintf(fp, "Booking ID     : %d\n", b.bookingId);
-    fprintf(fp, "Customer       : %s\n", b.customerName);
-    fprintf(fp, "Vehicle        : %s - %s (%s)\n", b.vehicleType, b.vehicleModel, b.vehiclePlate);
-    fprintf(fp, "Service        : %s\n", b.serviceName);
-    fprintf(fp, "Mechanic       : %s\n", b.mechanicName);
-    fprintf(fp, "Service Bill   : %.2f Tk\n", b.serviceBill);
-    fprintf(fp, "Parts Bill     : %.2f Tk\n", b.partsBill);
-    fprintf(fp, "----------------------------------------\n");
-    fprintf(fp, "TOTAL PAID     : %.2f Tk\n", total);
-    fprintf(fp, "========================================\n");
-    fclose(fp);
-    printf("[File Created] Receipt saved as %s\n", fileName);
+    char filename[50];
+    sprintf(filename, "receipt_%d.txt", b.bookingId);
+    FILE *fp = fopen(filename, "w");
+    if (fp == NULL) {
+        printf("[Error] Could not create receipt file!!!!!!\n");
+        return;
+    }
+fprintf(fp, "================= SERVICE RECEIPT =================\n");
+fprintf(fp, "Booking ID   : %d\n", b.bookingId);
+fprintf(fp, "Customer     : %s\n", b.customerName);
+fprintf(fp, "Vehicle      : %s - %s (%s)\n", b.vehicleType, b.vehicleModel, b.vehiclePlate);
+fprintf(fp, "Service      : %s\n", b.serviceName);
+fprintf(fp, "Problem      : %s\n", b.problem);
+fprintf(fp, "Mechanic     : %s\n", b.mechanicName);
+fprintf(fp, "Service Bill : %.2f Tk\n", b.serviceBill);
+fprintf(fp, "Parts Bill   : %.2f Tk\n", b.partsBill);
+fprintf(fp, "Total Paid   : %.2f Tk\n", b.serviceBill + b.partsBill);
+fprintf(fp, "Status       : %s\n", getStatusText(b.status));
+fprintf(fp, "Payment      : %s\n", b.isPaid ? "PAID" : "UNPAID");
+fprintf(fp, "===================================================\n");
+ fclose(fp);
+    printf("[Info] Receipt saved as '%s'\n", filename);
 }
 
 void payBill(int userId) {
