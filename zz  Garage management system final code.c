@@ -868,43 +868,41 @@ while (curr != NULL) {
           printf("------------------------------------------------\n");
         }
       curr = curr->next;
-
  }
  if (!found) printf("No jobs assigned.\n");
  freeBookings(head);
   }
 
-
+//maruf
 void updateJobStatus(int mechId) {
 struct BookingNode *head = loadBookings();
 printf("\nEnter Assigned Booking ID: ");
 int id;
 scanf("%d", &id);
 
-        struct BookingNode *curr = head;
-        int found = 0;
-        while (curr != NULL) {
-        if (curr->data.bookingId == id && curr->data.mechanicId == mechId) {
-            found = 1;
-            printf("New Status (3 = Working, 4 = Completed): ");
-            int st;
-            scanf("%d", &st);
-            if (st == 3 || st == 4) {
-                curr->data.status = st;
-                saveBookingsToFile(head);
-                printf("[Success] Status updated!\n");
-            } else {
-                printf("[Error] Invalid status!\n");
-            }
-            break;
-        }
-        curr = curr->next;
+struct BookingNode *curr = head;
+int found = 0;
+    while (curr != NULL) {
+      if (curr->data.bookingId == id && curr->data.mechanicId == mechId) {
+        found = 1;
+       printf("New Status (3 = Working, 4 = Completed): ");
+       int st;
+       scanf("%d", &st);
+       if (st == 3 || st == 4) {
+      curr->data.status = st;
+      saveBookingsToFile(head);
+       printf("[Success] Status updated!\n");
+         } 
+         else {
+              printf("[Error] Invalid status!\n");
+      }
+          break;
+    }
+    curr = curr->next;
     }
     if (!found) printf("[Error] Job not found under your ID!\n");
     freeBookings(head);
 }
-
-
 
 void addPartsToJob(int mechId) {
     struct PartNode *pHead = loadParts();
