@@ -1052,58 +1052,58 @@ char mName[50] = "";
     freeBookings(bHead);
 }
 
-void manageInventory() {
+    void manageInventory() {
     struct PartNode *head = loadParts();
     printf("\n1. View Parts  2. Add Part  3. Restock\nChoice: ");
     int ch;
     scanf("%d", &ch);
 
     if (ch == 1) {
-        struct PartNode *curr = head;
-        while (curr != NULL) {
-            printf("ID: %d | %s | %.2f Tk | Stock: %d\n",
-                   curr->data.partId, curr->data.partName, curr->data.price, curr->data.stock);
-            curr = curr->next;
-        }
+    struct PartNode *curr = head;
+    while (curr != NULL) {
+    printf("ID: %d | %s | %.2f Tk | Stock: %d\n",
+    curr->data.partId, curr->data.partName, curr->data.price, curr->data.stock);
+    curr = curr->next;
+    }
     } else if (ch == 2) {
-        struct Part p;
-        printf("Part ID: ");
-        scanf("%d", &p.partId);
-        printf("Name (use _): ");
-        scanf("%49s", p.partName);
-        printf("Price: ");
-        scanf("%f", &p.price);
-        printf("Stock: ");
-        scanf("%d", &p.stock);
+    struct Part p;
+    printf("Part ID: ");
+    scanf("%d", &p.partId);
+    printf("Name (use _): ");
+    scanf("%49s", p.partName);
+    printf("Price: ");
+    scanf("%f", &p.price);
+    printf("Stock: ");
+    scanf("%d", &p.stock);
 
-        struct PartNode *node = (struct PartNode*)malloc(sizeof(struct PartNode));
-        if (node != NULL) {
-            node->data = p;
-            node->next = head;
-            head = node;
-            savePartsToFile(head);
-            printf("[Success] Part added!\n");
-        }
+    struct PartNode *node = (struct PartNode*)malloc(sizeof(struct PartNode));
+    if (node != NULL) {
+    node->data = p;
+    node->next = head;
+    head = node;
+    savePartsToFile(head);
+    printf("[Success] Part added!\n");
+    }
     } else if (ch == 3) {
-        printf("Part ID: ");
-        int id;
-        scanf("%d", &id);
-        printf("Add Quantity: ");
-        int q;
-        scanf("%d", &q);
-        struct PartNode *curr = head;
-        while (curr != NULL) {
-            if (curr->data.partId == id) {
-                curr->data.stock += q;
-                savePartsToFile(head);
-                printf("[Success] Stock updated!\n");
-                break;
-            }
-            curr = curr->next;
-        }
+    printf("Part ID: ");
+    int id;
+    scanf("%d", &id);
+    printf("Add Quantity: ");
+    int q;
+    scanf("%d", &q);
+    struct PartNode *curr = head;
+    while (curr != NULL) {
+    if (curr->data.partId == id) {
+    curr->data.stock += q;
+    savePartsToFile(head);
+    printf("[Success] Stock updated!\n");
+    break;
+    }
+    curr = curr->next;
+    }
     }
     freeParts(head);
-}
+    }
 
 void managerMenu(struct User u) {
     int ch;
