@@ -1105,78 +1105,78 @@ char mName[50] = "";
     freeParts(head);
     }
 
-void managerMenu(struct User u) {
+    void managerMenu(struct User u) {
     int ch;
     while (1) {
-        printf("\n=== MANAGER PORTAL (%s) ===\n", u.name);
-        printf("1. View My Profile\n");
-        printf("2. Update Info (Password / Phone)\n");
-        printf("3. View All Bookings\n");
-        printf("4. Approve Booking & Assign Mechanic\n");
-        printf("5. Manage Spare Parts Inventory\n");
-        printf("0. Logout\nChoice: ");
-        scanf("%d", &ch);
+    printf("\n=== MANAGER PORTAL (%s) ===\n", u.name);
+    printf("1. View My Profile\n");
+    printf("2. Update Info (Password / Phone)\n");
+    printf("3. View All Bookings\n");
+    printf("4. Approve Booking & Assign Mechanic\n");
+    printf("5. Manage Spare Parts Inventory\n");
+    printf("0. Logout\nChoice: ");
+    scanf("%d", &ch);
 
-        if (ch == 1) viewProfile(u);
-        else if (ch == 2) updateInfoMenu(&u);
-        else if (ch == 3) viewAllBookings();
-        else if (ch == 4) approveAndAssign();
-        else if (ch == 5) manageInventory();
-        else if (ch == 0) break;
-        else printf("Invalid choice!\n");
+    if (ch == 1) viewProfile(u);
+    else if (ch == 2) updateInfoMenu(&u);
+    else if (ch == 3) viewAllBookings();
+    else if (ch == 4) approveAndAssign();
+    else if (ch == 5) manageInventory();
+    else if (ch == 0) break;
+    else printf("Invalid choice!\n");
     }
-}
+    }
 
 void hireStaff() {
-    struct User u;
-    char pass[30];
-    struct UserNode *head = loadUsers();
-    int maxId = 100;
-    struct UserNode *curr = head;
-    while (curr != NULL) {
-        if (curr->data.id < 200 && curr->data.id > maxId) maxId = curr->data.id;
-        curr = curr->next;
-    }
+struct User u;
+char pass[30];
+struct UserNode *head = loadUsers();
+int maxId = 100;
+struct UserNode *curr = head;
+while (curr != NULL) {
+    if (curr->data.id < 200 && curr->data.id > maxId) maxId = curr->data.id;
+    curr = curr->next;
+}
 
-    printf("\nRole (2 = Manager, 3 = Mechanic): ");
-    scanf("%d", &u.role);
-    if (u.role != 2 && u.role != 3) {
-        printf("[Error] Invalid role!\n");
-        freeUsers(head);
-        return;
-    }
-
-    u.id = maxId + 1;
-    u.isActive = 1;
-    strcpy(u.vehicleType, "N/A");
-    strcpy(u.vehicleModel, "N/A");
-    strcpy(u.vehiclePlate, "N/A");
-
-    printf("Name (use _): ");
-    scanf("%49s", u.name);
-    printf("NID (10/13/17): ");
-    scanf("%19s", u.nid);
-    printf("Username: ");
-    scanf("%29s", u.username);
-    printf("Password (letter+number): ");
-    scanf("%29s", pass);
-    hashPassword(pass, u.passwordHash);
-    printf("Phone (11 digits): ");
-    scanf("%19s", u.phone);
-    printf("Email: ");
-    scanf("%49s", u.email);
-    printf("Address: ");
-    scanf("%99s", u.address);
-
-    struct UserNode *node = (struct UserNode*)malloc(sizeof(struct UserNode));
-    if (node != NULL) {
-        node->data = u;
-        node->next = head;
-        head = node;
-        saveUsersToFile(head);
-        printf("[Success] Staff added! ID: %d\n", u.id);
-    }
+printf("\nRole (2 = Manager, 3 = Mechanic): ");
+scanf("%d", &u.role);
+if (u.role != 2 && u.role != 3) {
+    printf("[Error] Invalid role!\n");
     freeUsers(head);
+    return;
+}
+
+u.id = maxId + 1;
+u.isActive = 1;
+strcpy(u.vehicleType, "N/A");
+strcpy(u.vehicleModel, "N/A");
+strcpy(u.vehiclePlate, "N/A");
+
+printf("Name (use _): ");
+scanf("%49s", u.name);
+printf("NID (10/13/17): ");
+scanf("%19s", u.nid);
+printf("Username: ");
+scanf("%29s", u.username);
+printf("Password (letter+number): ");
+scanf("%29s", pass);
+hashPassword(pass, u.passwordHash);
+printf("Phone (11 digits): ");
+scanf("%19s", u.phone);
+printf("Email: ");
+scanf("%49s", u.email);
+printf("Address: ");
+scanf("%99s", u.address);
+
+struct UserNode *node = (struct UserNode*)malloc(sizeof(struct UserNode));
+if (node != NULL) {
+node->data = u;
+node->next = head;
+head = node;
+saveUsersToFile(head);
+printf("[Success] Staff added! ID: %d\n", u.id);
+}
+freeUsers(head);
 }
 //sadakuzzaman
 void viewUsersByRole(int targetRole) {
