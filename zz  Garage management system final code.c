@@ -162,7 +162,7 @@ struct UserNode* loadUsers() {
     fclose(fp);
     return head;
 }
-
+// sadakuzzamn
 void saveUsersToFile(struct UserNode *head) {
     FILE *fp = fopen("users.txt", "w");
     if (fp == NULL) {
@@ -354,6 +354,8 @@ void aboutUs() {
 }
 
 // ==================== AUTH & PROFILE FUNCTIONS ====================
+//maruf
+
 int loginUser(struct User *loggedIn) {
 char uname[30], pass[30], hashed[65];
 printf("\n--- PORTAL LOGIN ---\n");
@@ -385,6 +387,7 @@ printf("\n[Error] Wrong username or password!\n");
 return 0;
 }
 
+//Anik
 
 void registerCustomer() {
     struct User u;
@@ -504,6 +507,7 @@ void registerCustomer() {
     }
     freeUsers(head);
 }
+//anik
 
 void viewProfile(struct User u) {
     printf("\n================ MY PROFILE ================\n");
@@ -520,6 +524,8 @@ void viewProfile(struct User u) {
     }
     printf("============================================\n");
 }
+
+//anik
 
 void changePassword(struct User *u) {
     char oldP[30], oldH[65], newP[30], newP2[30], newH[65];
@@ -724,71 +730,70 @@ void viewMyBookings(int userId) {
     if (!found) printf("No bookings found.\n");
     freeBookings(head);
 }
-
-void saveReceiptTxt(struct Booking b) {
-    char fileName[40];
-    sprintf(fileName, "Receipt_%d.txt", b.bookingId);
-    FILE *fp = fopen(fileName, "w");
-    if (fp == NULL) return;
-
-    float total = b.serviceBill + b.partsBill;
-    fprintf(fp, "========================================\n");
-    fprintf(fp, "       APEX ONLINE GARAGE RECEIPT\n");
-    fprintf(fp, "========================================\n");
-    fprintf(fp, "Booking ID     : %d\n", b.bookingId);
-    fprintf(fp, "Customer       : %s\n", b.customerName);
-    fprintf(fp, "Vehicle        : %s - %s (%s)\n", b.vehicleType, b.vehicleModel, b.vehiclePlate);
-    fprintf(fp, "Service        : %s\n", b.serviceName);
-    fprintf(fp, "Mechanic       : %s\n", b.mechanicName);
-    fprintf(fp, "Service Bill   : %.2f Tk\n", b.serviceBill);
-    fprintf(fp, "Parts Bill     : %.2f Tk\n", b.partsBill);
-    fprintf(fp, "----------------------------------------\n");
-    fprintf(fp, "TOTAL PAID     : %.2f Tk\n", total);
-    fprintf(fp, "========================================\n");
-    fclose(fp);
-    printf("[File Created] Receipt saved as %s\n", fileName);
 }
+//sadakuzzaman
+void saveReceiptTxt(struct Booking b) {
+    char filename[50];
+    sprintf(filename, "receipt_%d.txt", b.bookingId);
+    FILE *fp = fopen(filename, "w");
+    if (fp == NULL) {
+        printf("[Error] Could not create receipt file!!!!!!\n");
+        return;
+    }
 
+    
+fprintf(fp, "================= SERVICE RECEIPT =================\n");
+fprintf(fp, "Booking ID   : %d\n", b.bookingId);
+fprintf(fp, "Customer     : %s\n", b.customerName);
+fprintf(fp, "Vehicle      : %s - %s (%s)\n", b.vehicleType, b.vehicleModel, b.vehiclePlate);
+fprintf(fp, "Service      : %s\n", b.serviceName);
+fprintf(fp, "Problem      : %s\n", b.problem);
+fprintf(fp, "Mechanic     : %s\n", b.mechanicName);
+fprintf(fp, "Service Bill : %.2f Tk\n", b.serviceBill);
+fprintf(fp, "Parts Bill   : %.2f Tk\n", b.partsBill);
+fprintf(fp, "Total Paid   : %.2f Tk\n", b.serviceBill + b.partsBill);
+fprintf(fp, "Status       : %s\n", getStatusText(b.status));
+fprintf(fp, "Payment      : %s\n", b.isPaid ? "PAID" : "UNPAID");
+fprintf(fp, "===================================================\n");
+ fclose(fp);
+    printf("[Info] Receipt saved as '%s'\n", filename);
+}
+//sadakuzzaman
 void payBill(int userId) {
-    struct BookingNode *head = loadBookings();
-    printf("\nEnter Booking ID to Pay: ");
+ struct BookingNode *head = loadBookings();
+ printf("\nEnter Booking ID to Pay: ");
     int id;
     scanf("%d", &id);
-
     struct BookingNode *curr = head;
     int found = 0;
     while (curr != NULL) {
         if (curr->data.bookingId == id && curr->data.customerId == userId) {
             found = 1;
-            if (curr->data.status != 4) {
+        if (curr->data.status != 4) {
                 printf("[Alert] Service is not completed yet!\n");
-            } else if (curr->data.isPaid == 1) {
-                printf("[Info] Already paid!\n");
-            } else {
-                float total = curr->data.serviceBill + curr->data.partsBill;
-                printf("Total Bill: %.2f Tk. Press 1 to Pay: ", total);
-                int paymentChoice;
-                scanf("%d", &paymentChoice);
-                if (paymentChoice == 1) {
-                    curr->data.isPaid = 1;
-                    saveBookingsToFile(head);
-                    printf("\n[Success] Payment Done!\n");
-                    saveReceiptTxt(curr->data);
+     } else if (curr->data.isPaid == 1) {
+      printf("[Info] Already paid!\n");
+          } else {
+    float total = curr->data.serviceBill + curr->data.partsBill;
+     printf("Total Bill: %.2f Tk. Press 1 to Pay: ", total);
+    int paymentChoice; scanf("%d", &paymentChoice);
+        if (paymentChoice == 1) {
+         curr->data.isPaid = 1;
+         saveBookingsToFile(head);
+            printf("\n[Success] Payment Done!\n");
+         saveReceiptTxt(curr->data);
                 }
-            }
-            break;
+            }break;
         }
         curr = curr->next;
     }
-    if (!found) printf("[Error] Booking ID not found!\n");
+    if (!found) printf("[Error] Booking ID not found!!!!\n");
     freeBookings(head);
 }
-
+//sadakuzzaman
 void giveFeedback(struct User u) {
     printf("\nEnter Completed Booking ID: ");
-    int id;
-    scanf("%d", &id);
-
+    int id; scanf("%d", &id);
     struct BookingNode *head = loadBookings();
     struct BookingNode *curr = head;
     int ok = 0;
@@ -800,21 +805,18 @@ void giveFeedback(struct User u) {
         curr = curr->next;
     }
     freeBookings(head);
-
     if (!ok) {
-        printf("[Error] Only your Completed bookings can be rated!\n");
+        printf("[Error] Only your Completed bookings can be rated!!!!\n");
         return;
     }
-
     int rating;
     char comment[100];
     printf("Rating (1-5): ");
     scanf("%d", &rating);
-    if (rating < 1) rating = 1;
+    if (rating < 1) rating = 1;//error check
     if (rating > 5) rating = 5;
     printf("Short Comment (use _): ");
     scanf("%99s", comment);
-
     FILE *fp = fopen("feedbacks.txt", "a");
     if (fp != NULL) {
         fprintf(fp, "%d %s %d %s\n", id, u.name, rating, comment);
@@ -822,7 +824,6 @@ void giveFeedback(struct User u) {
         printf("[Thank You] Feedback saved!\n");
     }
 }
-
 void customerMenu(struct User u) {
     int ch;
     while (1) {
@@ -982,23 +983,22 @@ void employeeMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
+//sadakuzzamn
 // ==================== MANAGER & OWNER MODULES ====================
-
 void viewAllBookings() {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    printf("\n--- ALL BOOKINGS ---\n");
-    while (curr != NULL) {
+ struct BookingNode *head =loadBookings();
+struct BookingNode *curr = head;
+    printf("\n---- ALL BOOKINGS ----\n");
+while (curr != NULL) {
         printf("ID: %d | Customer: %s | %s (%s) | Mech: %s | Status: %s | Bill: %.2f\n",
-               curr->data.bookingId, curr->data.customerName, curr->data.vehicleType,
-               curr->data.vehiclePlate, curr->data.mechanicName,
-               getStatusText(curr->data.status), curr->data.serviceBill + curr->data.partsBill);
+         curr->data.bookingId, curr->data.customerName, curr->data.vehicleType,
+       curr->data.vehiclePlate, curr->data.mechanicName,
+      getStatusText(curr->data.status), curr->data.serviceBill + curr->data.partsBill);
         curr = curr->next;
     }
-    freeBookings(head);
+ freeBookings(head);
 }
-
+//sadakuzzaman
 void approveAndAssign() {
     struct UserNode *uHead = loadUsers();
     struct UserNode *uCurr = uHead;
@@ -1009,30 +1009,26 @@ void approveAndAssign() {
         }
         uCurr = uCurr->next;
     }
-
-    printf("\nBooking ID to Approve: ");
-    int bkId;
-    scanf("%d", &bkId);
-    printf("Mechanic ID to Assign: ");
-    int mId;
-    scanf("%d", &mId);
-
-    char mName[50] = "";
-    uCurr = uHead;
-    while (uCurr != NULL) {
-        if (uCurr->data.id == mId && uCurr->data.role == 3) {
-            strcpy(mName, uCurr->data.name);
-            break;
-        }
-        uCurr = uCurr->next;
+ printf("\nBooking ID to Approve: ");
+ int bkId;
+scanf("%d", &bkId);
+ printf("Mechanic ID to Assign: ");
+ int mId;
+scanf("%d", &mId);
+char mName[50] = "";
+ uCurr = uHead;
+ while (uCurr != NULL) {
+ if (uCurr->data.id == mId && uCurr->data.role == 3) {
+  strcpy(mName, uCurr->data.name);
+        break;
+       }
+   uCurr = uCurr->next;
     }
     freeUsers(uHead);
-
     if (strlen(mName) == 0) {
-        printf("[Error] Invalid Mechanic ID!\n");
+        printf("[Error] Invalid Mechanic ID!!!!!\n");
         return;
     }
-
     struct BookingNode *bHead = loadBookings();
     struct BookingNode *bCurr = bHead;
     int found = 0;
@@ -1044,13 +1040,13 @@ void approveAndAssign() {
             found = 1;
             break;
         }
-        bCurr = bCurr->next;
+ bCurr = bCurr->next;
     }
-    if (found) {
-        saveBookingsToFile(bHead);
-        printf("[Success] Booking %d assigned to %s!\n", bkId, mName);
-    } else {
-        printf("[Error] Booking ID not found!\n");
+ if (found) {
+ saveBookingsToFile(bHead);
+  printf("[Success] Booking %d assigned to %s!!!\n", bkId, mName);
+  } else {
+    printf("[Error] Booking ID not found!\n");
     }
     freeBookings(bHead);
 }
@@ -1181,88 +1177,82 @@ void hireStaff() {
     }
     freeUsers(head);
 }
-
+//sadakuzzaman
 void viewUsersByRole(int targetRole) {
-    struct UserNode *head = loadUsers();
-    struct UserNode *curr = head;
-    int found = 0;
-
-    if (targetRole == 2) printf("\n================ ALL MANAGERS ================\n");
-    else if (targetRole == 3) printf("\n================ ALL MECHANICS ================\n");
-    else if (targetRole == 4) printf("\n================ ALL CUSTOMERS ================\n");
-
-    while (curr != NULL) {
-        if (curr->data.role == targetRole) {
-            found = 1;
-            printf("ID: %d | Name: %s | Phone: %s | NID: %s | Status: %s\n",
-                   curr->data.id, curr->data.name, curr->data.phone,
-                   curr->data.nid, curr->data.isActive ? "Active" : "Blocked");
-            if (targetRole == 4) {
-                printf("   -> Vehicle: %s - %s (%s) | Address: %s\n",
-                       curr->data.vehicleType, curr->data.vehicleModel,
-                       curr->data.vehiclePlate, curr->data.address);
+struct UserNode *head = loadUsers();
+struct UserNode *curr = head;
+int found = 0;
+if (targetRole == 2) printf("\n================ ALL MANAGERS ================\n");
+else if (targetRole == 3) printf("\n================ ALL MECHANICS ================\n");
+else if (targetRole == 4) printf("\n================ ALL CUSTOMERS ================\n");
+while (curr != NULL) {
+ if (curr->data.role == targetRole) {
+     found = 1;
+      printf("ID: %d | Name: %s | Phone: %s | NID: %s | Status: %s\n",
+    curr->data.id, curr->data.name, curr->data.phone,
+       curr->data.nid, curr->data.isActive ? "Active" : "Blocked");
+  if (targetRole == 4) {
+         printf("   -> Vehicle: %s - %s (%s) | Address: %s\n",
+           curr->data.vehicleType, curr->data.vehicleModel,
+     curr->data.vehiclePlate, curr->data.address);
             }
-            printf("------------------------------------------------\n");
+    printf("------------------------------------------------\n");
         }
         curr = curr->next;
     }
-
-    if (!found) printf("No records found!\n");
+ if (!found) printf("No records found!!!\n");
     freeUsers(head);
 }
-
+//sadakuzzaman
 void blockUnblockUser() {
-    struct UserNode *head = loadUsers();
-    struct UserNode *curr = head;
-    printf("\n--- ALL USERS ---\n");
-    while (curr != NULL) {
-        printf("ID: %d | %s | %s | %s\n", curr->data.id, curr->data.name,
+struct UserNode *head = loadUsers();
+ struct UserNode *curr = head;
+printf("\n--- ALL USERS ---\n");
+ while (curr != NULL) {
+       printf("ID: %d | %s | %s | %s\n", curr->data.id, curr->data.name,
                getRoleText(curr->data.role), curr->data.isActive ? "Active" : "Blocked");
         curr = curr->next;
     }
-
-    printf("\nEnter User ID to Block/Unblock (0 to cancel): ");
-    int id;
-    scanf("%d", &id);
-    if (id != 0) {
-        curr = head;
-        while (curr != NULL) {
-            if (curr->data.id == id && curr->data.role != 1) {
-                curr->data.isActive = !curr->data.isActive;
-                saveUsersToFile(head);
-                printf("[Success] Status changed!\n");
+  printf("\nEnter User ID to Block/Unblock (0 to cancel): ");
+  int id;
+ scanf("%d", &id);
+  if (id != 0) {
+     curr = head;
+ while (curr != NULL) {
+if (curr->data.id == id && curr->data.role != 1) {
+curr->data.isActive = !curr->data.isActive;
+        saveUsersToFile(head);
+     printf("[Success] Status changed!\n");
                 break;
             }
             curr = curr->next;
         }
     }
-    freeUsers(head);
+ freeUsers(head);
 }
-
+//sadakuzzaman
 void viewIncomeReport() {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    float paid = 0, unpaid = 0;
-    int total = 0, done = 0;
-
-    while (curr != NULL) {
-        total++;
-        float bill = curr->data.serviceBill + curr->data.partsBill;
-        if (curr->data.status == 4) done++;
-        if (curr->data.isPaid) paid += bill;
+struct BookingNode *head = loadBookings();
+struct BookingNode *curr = head;
+ float paid = 0, unpaid = 0;
+int total = 0, done = 0;
+while (curr != NULL) {
+     total++;
+   float bill = curr->data.serviceBill + curr->data.partsBill;
+  if (curr->data.status == 4) done++;
+      if (curr->data.isPaid) paid += bill;
         else if (curr->data.status != 5) unpaid += bill;
         curr = curr->next;
     }
-
     printf("\n=== FINANCIAL REPORT ===\n");
     printf("Total Bookings : %d\n", total);
     printf("Completed Jobs : %d\n", done);
     printf("Collected Cash : %.2f Tk\n", paid);
     printf("Pending Due    : %.2f Tk\n", unpaid);
-    printf("========================\n");
+    printf("===========================\n");
     freeBookings(head);
 }
-
+//sadakuzzaman
 void ownerMenu(struct User u) {
     int ch;
     while (1) {
@@ -1278,7 +1268,6 @@ void ownerMenu(struct User u) {
         printf("9. View All Bookings\n");
         printf("0. Logout\nChoice: ");
         scanf("%d", &ch);
-
         if (ch == 1) viewProfile(u);
         else if (ch == 2) updateInfoMenu(&u);
         else if (ch == 3) hireStaff();
@@ -1292,7 +1281,6 @@ void ownerMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
 void developerMenu() {
     char key[30];
     printf("\nEnter Developer Key: ");
