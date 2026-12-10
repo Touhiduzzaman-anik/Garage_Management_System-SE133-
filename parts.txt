@@ -1,0 +1,5 @@
+501 Engine_Oil 1500.00 20
+502 Brake_Pad 1200.00 15
+503 Air_Filter 600.00 25
+504 Spark_Plug 900.00 10
+505 Car_Battery 6500.00 8
