@@ -730,7 +730,6 @@ void viewMyBookings(int userId) {
     if (!found) printf("No bookings found.\n");
     freeBookings(head);
 }
-}
 //sadakuzzaman
 void saveReceiptTxt(struct Booking b) {
     char filename[50];
@@ -860,7 +859,7 @@ printf("\n--- MY ASSIGNED JOBS ---\n");
 while (curr != NULL) {
     if (curr->data.mechanicId == mechId) {
     found = 1;
-        rintf("ID: %d | Customer: %s | %s (%s)\n",
+        printf("ID: %d | Customer: %s | %s (%s)\n",
                 curr->data.bookingId, curr->data.customerName,
                 curr->data.vehicleModel, curr->data.vehiclePlate);
         printf("Service: %s | Problem: %s | Status: %s\n",
