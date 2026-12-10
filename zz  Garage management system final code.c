@@ -1241,6 +1241,7 @@ while (curr != NULL) {
     printf("===========================\n");
     freeBookings(head);
 }
+//sadakuzzaman
 void ownerMenu(struct User u) {
     int ch;
     while (1) {
@@ -1256,7 +1257,6 @@ void ownerMenu(struct User u) {
         printf("9. View All Bookings\n");
         printf("0. Logout\nChoice: ");
         scanf("%d", &ch);
-
         if (ch == 1) viewProfile(u);
         else if (ch == 2) updateInfoMenu(&u);
         else if (ch == 3) hireStaff();
@@ -1270,7 +1270,6 @@ void ownerMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
 void developerMenu() {
     char key[30];
     printf("\nEnter Developer Key: ");
