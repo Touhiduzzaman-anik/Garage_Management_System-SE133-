@@ -384,6 +384,124 @@ int loginUser(struct User *loggedIn) {
     return 0;
 }
 //Anik
+void registerCustomer() {
+    struct User u;
+    char pass[30], pass2[30];
+
+    struct UserNode *head = loadUsers();
+    int maxId = 200;
+    struct UserNode *curr = head;
+    while (curr != NULL) {
+        if (curr->data.id > maxId) maxId = curr->data.id;
+        curr = curr->next;
+    }
+
+    u.id = maxId + 1;
+    u.role = 4;
+    u.isActive = 1;
+
+    printf("\n--- NEW CUSTOMER REGISTRATION ---\n");
+    printf("Note: Use underscore (_) instead of space.\n");
+    printf("Full Name: ");
+    scanf("%49s", u.name);
+
+    while (1) {
+        printf("NID (10, 13, or 17 digits): ");
+        scanf("%19s", u.nid);
+        if (!isValidNID(u.nid)) {
+            printf("[Error] NID must be 10, 13, or 17 digits!\n");
+            continue;
+        }
+        int exists = 0;
+        curr = head;
+        while (curr != NULL) {
+            if (strcmp(curr->data.nid, u.nid) == 0) {
+                exists = 1;
+                break;
+            }
+            curr = curr->next;
+        }
+        if (exists) {
+            printf("[Error] This NID is already registered!\n");
+            continue;
+        }
+        break;
+    }
+
+    while (1) {
+        printf("Username: ");
+        scanf("%29s", u.username);
+        int exists = 0;
+        curr = head;
+        while (curr != NULL) {
+            if (strcmp(curr->data.username, u.username) == 0) {
+                exists = 1;
+                break;
+            }
+            curr = curr->next;
+        }
+        if (exists) {
+            printf("[Error] Username already taken!\n");
+            continue;
+        }
+        break;
+    }
+
+    while (1) {
+        printf("Password (min 6, letter + number): ");
+        scanf("%29s", pass);
+        if (!isValidPassword(pass)) {
+            printf("[Error] Password must mix letters and numbers (min 6 chars)!\n");
+            continue;
+        }
+        printf("Confirm Password: ");
+        scanf("%29s", pass2);
+        if (strcmp(pass, pass2) != 0) {
+            printf("[Error] Passwords did not match!\n");
+            continue;
+        }
+        break;
+    }
+    hashPassword(pass, u.passwordHash);
+
+    while (1) {
+        printf("Phone (11 digits, 01...): ");
+        scanf("%19s", u.phone);
+        if (!isValidPhone(u.phone)) {
+            printf("[Error] Phone must be exactly 11 digits starting with 01!\n");
+            continue;
+        }
+        break;
+    }
+
+    printf("Email: ");
+    scanf("%49s", u.email);
+    printf("Address (use _): ");
+    scanf("%99s", u.address);
+
+    printf("Vehicle Type (1.Bike  2.Car  3.Truck  4.Microbus): ");
+    int vc;
+    scanf("%d", &vc);
+    if (vc == 1) strcpy(u.vehicleType, "Bike");
+    else if (vc == 2) strcpy(u.vehicleType, "Car");
+    else if (vc == 3) strcpy(u.vehicleType, "Truck");
+    else strcpy(u.vehicleType, "Microbus");
+
+    printf("Vehicle Model (use _): ");
+    scanf("%49s", u.vehicleModel);
+    printf("License Plate: ");
+    scanf("%29s", u.vehiclePlate);
+
+    struct UserNode *newNode = (struct UserNode*)malloc(sizeof(struct UserNode));
+    if (newNode != NULL) {
+        newNode->data = u;
+        newNode->next = head;
+        head = newNode;
+        saveUsersToFile(head);
+        printf("\n[Success] Account Created! Your Customer ID is: %d\n", u.id);
+    }
+    freeUsers(head);
+}
 
 
 void viewProfile(struct User u) {
