@@ -1227,30 +1227,29 @@ curr->data.isActive = !curr->data.isActive;
     }
  freeUsers(head);
 }
+//sadakuzzaman
 void viewIncomeReport() {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    float paid = 0, unpaid = 0;
-    int total = 0, done = 0;
-
-    while (curr != NULL) {
-        total++;
-        float bill = curr->data.serviceBill + curr->data.partsBill;
-        if (curr->data.status == 4) done++;
-        if (curr->data.isPaid) paid += bill;
+struct BookingNode *head = loadBookings();
+struct BookingNode *curr = head;
+ float paid = 0, unpaid = 0;
+int total = 0, done = 0;
+while (curr != NULL) {
+     total++;
+   float bill = curr->data.serviceBill + curr->data.partsBill;
+  if (curr->data.status == 4) done++;
+      if (curr->data.isPaid) paid += bill;
         else if (curr->data.status != 5) unpaid += bill;
         curr = curr->next;
     }
-
     printf("\n=== FINANCIAL REPORT ===\n");
     printf("Total Bookings : %d\n", total);
     printf("Completed Jobs : %d\n", done);
     printf("Collected Cash : %.2f Tk\n", paid);
     printf("Pending Due    : %.2f Tk\n", unpaid);
-    printf("========================\n");
+    printf("===========================\n");
     freeBookings(head);
 }
-
+//sadakuzzaman
 void ownerMenu(struct User u) {
     int ch;
     while (1) {
@@ -1266,7 +1265,6 @@ void ownerMenu(struct User u) {
         printf("9. View All Bookings\n");
         printf("0. Logout\nChoice: ");
         scanf("%d", &ch);
-
         if (ch == 1) viewProfile(u);
         else if (ch == 2) updateInfoMenu(&u);
         else if (ch == 3) hireStaff();
@@ -1280,7 +1278,6 @@ void ownerMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
 void developerMenu() {
     char key[30];
     printf("\nEnter Developer Key: ");
