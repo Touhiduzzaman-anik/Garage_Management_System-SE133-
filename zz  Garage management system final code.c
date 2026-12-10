@@ -159,7 +159,7 @@ struct UserNode* loadUsers() {
     fclose(fp);
     return head;
 }
-
+// sadakuzzamn
 void saveUsersToFile(struct UserNode *head) {
     FILE *fp = fopen("users.txt", "w");
     if (fp == NULL) {
