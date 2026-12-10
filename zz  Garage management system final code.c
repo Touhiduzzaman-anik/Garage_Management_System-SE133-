@@ -1127,57 +1127,57 @@ char mName[50] = "";
     }
     }
 
-void hireStaff() {
-struct User u;
-char pass[30];
-struct UserNode *head = loadUsers();
-int maxId = 100;
-struct UserNode *curr = head;
-while (curr != NULL) {
-    if (curr->data.id < 200 && curr->data.id > maxId) maxId = curr->data.id;
-    curr = curr->next;
-}
+        void hireStaff() {
+        struct User u;
+        char pass[30];
+        struct UserNode *head = loadUsers();
+        int maxId = 100;
+        struct UserNode *curr = head;
+        while (curr != NULL) {
+            if (curr->data.id < 200 && curr->data.id > maxId) maxId = curr->data.id;
+            curr = curr->next;
+        }
 
-printf("\nRole (2 = Manager, 3 = Mechanic): ");
-scanf("%d", &u.role);
-if (u.role != 2 && u.role != 3) {
-    printf("[Error] Invalid role!\n");
-    freeUsers(head);
-    return;
-}
+        printf("\nRole (2 = Manager, 3 = Mechanic): ");
+        scanf("%d", &u.role);
+        if (u.role != 2 && u.role != 3) {
+            printf("[Error] Invalid role!\n");
+            freeUsers(head);
+            return;
+        }
 
-u.id = maxId + 1;
-u.isActive = 1;
-strcpy(u.vehicleType, "N/A");
-strcpy(u.vehicleModel, "N/A");
-strcpy(u.vehiclePlate, "N/A");
+        u.id = maxId + 1;
+        u.isActive = 1;
+        strcpy(u.vehicleType, "N/A");
+        strcpy(u.vehicleModel, "N/A");
+        strcpy(u.vehiclePlate, "N/A");
 
-printf("Name (use _): ");
-scanf("%49s", u.name);
-printf("NID (10/13/17): ");
-scanf("%19s", u.nid);
-printf("Username: ");
-scanf("%29s", u.username);
-printf("Password (letter+number): ");
-scanf("%29s", pass);
-hashPassword(pass, u.passwordHash);
-printf("Phone (11 digits): ");
-scanf("%19s", u.phone);
-printf("Email: ");
-scanf("%49s", u.email);
-printf("Address: ");
-scanf("%99s", u.address);
+        printf("Name (use _): ");
+        scanf("%49s", u.name);
+        printf("NID (10/13/17): ");
+        scanf("%19s", u.nid);
+        printf("Username: ");
+        scanf("%29s", u.username);
+        printf("Password (letter+number): ");
+        scanf("%29s", pass);
+        hashPassword(pass, u.passwordHash);
+        printf("Phone (11 digits): ");
+        scanf("%19s", u.phone);
+        printf("Email: ");
+        scanf("%49s", u.email);
+        printf("Address: ");
+        scanf("%99s", u.address);
 
-struct UserNode *node = (struct UserNode*)malloc(sizeof(struct UserNode));
-if (node != NULL) {
-node->data = u;
-node->next = head;
-head = node;
-saveUsersToFile(head);
-printf("[Success] Staff added! ID: %d\n", u.id);
-}
-freeUsers(head);
-}
+        struct UserNode *node = (struct UserNode*)malloc(sizeof(struct UserNode));
+        if (node != NULL) {
+        node->data = u;
+        node->next = head;
+        head = node;
+        saveUsersToFile(head);
+        printf("[Success] Staff added! ID: %d\n", u.id);
+        }
+        freeUsers(head);
+        }
 //sadakuzzaman
 void viewUsersByRole(int targetRole) {
 struct UserNode *head = loadUsers();
