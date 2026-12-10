@@ -848,30 +848,30 @@ void customerMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
 // ==================== EMPLOYEE / MECHANIC MODULE ====================
 
 void viewMyJobs(int mechId) {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    int found = 0;
+struct BookingNode *head = loadBookings();
+struct BookingNode *curr = head;
+int found = 0;
 
-    printf("\n--- MY ASSIGNED JOBS ---\n");
-    while (curr != NULL) {
-        if (curr->data.mechanicId == mechId) {
-            found = 1;
-            printf("ID: %d | Customer: %s | %s (%s)\n",
-                   curr->data.bookingId, curr->data.customerName,
-                   curr->data.vehicleModel, curr->data.vehiclePlate);
-            printf("Service: %s | Problem: %s | Status: %s\n",
-                   curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
-            printf("------------------------------------------------\n");
+printf("\n--- MY ASSIGNED JOBS ---\n");
+while (curr != NULL) {
+    if (curr->data.mechanicId == mechId) {
+    found = 1;
+        rintf("ID: %d | Customer: %s | %s (%s)\n",
+                curr->data.bookingId, curr->data.customerName,
+                curr->data.vehicleModel, curr->data.vehiclePlate);
+        printf("Service: %s | Problem: %s | Status: %s\n",
+                curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
+        printf("------------------------------------------------\n");
         }
-        curr = curr->next;
-    }
-    if (!found) printf("No jobs assigned.\n");
-    freeBookings(head);
+    curr = curr->next;
 }
+if (!found) printf("No jobs assigned.\n");
+freeBookings(head);
+}
+
 
 void updateJobStatus(int mechId) {
     struct BookingNode *head = loadBookings();
