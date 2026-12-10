@@ -847,7 +847,6 @@ void customerMenu(struct User u) {
         else printf("Invalid choice!\n");
     }
 }
-
 // ==================== EMPLOYEE / MECHANIC MODULE ====================
 
 void viewMyJobs(int mechId) {
