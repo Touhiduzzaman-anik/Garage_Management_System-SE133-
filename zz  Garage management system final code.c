@@ -1192,35 +1192,33 @@ while (curr != NULL) {
  if (!found) printf("No records found!!!\n");
     freeUsers(head);
 }
-
+//sadakuzzaman
 void blockUnblockUser() {
-    struct UserNode *head = loadUsers();
-    struct UserNode *curr = head;
-    printf("\n--- ALL USERS ---\n");
-    while (curr != NULL) {
-        printf("ID: %d | %s | %s | %s\n", curr->data.id, curr->data.name,
+struct UserNode *head = loadUsers();
+ struct UserNode *curr = head;
+printf("\n--- ALL USERS ---\n");
+ while (curr != NULL) {
+       printf("ID: %d | %s | %s | %s\n", curr->data.id, curr->data.name,
                getRoleText(curr->data.role), curr->data.isActive ? "Active" : "Blocked");
         curr = curr->next;
     }
-
-    printf("\nEnter User ID to Block/Unblock (0 to cancel): ");
-    int id;
-    scanf("%d", &id);
-    if (id != 0) {
-        curr = head;
-        while (curr != NULL) {
-            if (curr->data.id == id && curr->data.role != 1) {
-                curr->data.isActive = !curr->data.isActive;
-                saveUsersToFile(head);
-                printf("[Success] Status changed!\n");
+  printf("\nEnter User ID to Block/Unblock (0 to cancel): ");
+  int id;
+ scanf("%d", &id);
+  if (id != 0) {
+     curr = head;
+ while (curr != NULL) {
+if (curr->data.id == id && curr->data.role != 1) {
+curr->data.isActive = !curr->data.isActive;
+        saveUsersToFile(head);
+     printf("[Success] Status changed!\n");
                 break;
             }
             curr = curr->next;
         }
     }
-    freeUsers(head);
+ freeUsers(head);
 }
-
 void viewIncomeReport() {
     struct BookingNode *head = loadBookings();
     struct BookingNode *curr = head;
