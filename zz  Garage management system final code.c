@@ -748,42 +748,38 @@ fprintf(fp, "===================================================\n");
  fclose(fp);
     printf("[Info] Receipt saved as '%s'\n", filename);
 }
-
+//sadakuzzaman
 void payBill(int userId) {
-    struct BookingNode *head = loadBookings();
-    printf("\nEnter Booking ID to Pay: ");
+ struct BookingNode *head = loadBookings();
+ printf("\nEnter Booking ID to Pay: ");
     int id;
     scanf("%d", &id);
-
     struct BookingNode *curr = head;
     int found = 0;
     while (curr != NULL) {
         if (curr->data.bookingId == id && curr->data.customerId == userId) {
             found = 1;
-            if (curr->data.status != 4) {
+        if (curr->data.status != 4) {
                 printf("[Alert] Service is not completed yet!\n");
-            } else if (curr->data.isPaid == 1) {
-                printf("[Info] Already paid!\n");
-            } else {
-                float total = curr->data.serviceBill + curr->data.partsBill;
-                printf("Total Bill: %.2f Tk. Press 1 to Pay: ", total);
-                int paymentChoice;
-                scanf("%d", &paymentChoice);
-                if (paymentChoice == 1) {
-                    curr->data.isPaid = 1;
-                    saveBookingsToFile(head);
-                    printf("\n[Success] Payment Done!\n");
-                    saveReceiptTxt(curr->data);
+     } else if (curr->data.isPaid == 1) {
+      printf("[Info] Already paid!\n");
+          } else {
+    float total = curr->data.serviceBill + curr->data.partsBill;
+     printf("Total Bill: %.2f Tk. Press 1 to Pay: ", total);
+    int paymentChoice; scanf("%d", &paymentChoice);
+        if (paymentChoice == 1) {
+         curr->data.isPaid = 1;
+         saveBookingsToFile(head);
+            printf("\n[Success] Payment Done!\n");
+         saveReceiptTxt(curr->data);
                 }
-            }
-            break;
+            }break;
         }
         curr = curr->next;
     }
-    if (!found) printf("[Error] Booking ID not found!\n");
+    if (!found) printf("[Error] Booking ID not found!!!!\n");
     freeBookings(head);
 }
-
 void giveFeedback(struct User u) {
     printf("\nEnter Completed Booking ID: ");
     int id;
