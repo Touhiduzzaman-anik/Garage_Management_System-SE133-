@@ -69,8 +69,9 @@ struct Feedback {
 
 // ==================== SECURITY & VALIDATION FUNCTIONS ====================
 
-void hashPassword(const char *plain, char *outHash) {
-    unsigned long h1 = 5381;
+void hashPassword(const char *plain, char *outHash)
+{
+ unsigned long h1 = 5381;
     unsigned long h2 = 2166136261u;
     int i;
     for (i = 0; plain[i] != '\0'; i++) {
@@ -79,6 +80,8 @@ void hashPassword(const char *plain, char *outHash) {
     }
     sprintf(outHash, "$GMS$%08lx$%08lx", h1 & 0xFFFFFFFF, h2 & 0xFFFFFFFF);
 }
+
+
 
 int isOnlyDigits(const char *s) {
     int i;
