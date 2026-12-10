@@ -987,7 +987,7 @@ while (curr != NULL) {
     }
  freeBookings(head);
 }
-
+//sadakuzzaman
 void approveAndAssign() {
     struct UserNode *uHead = loadUsers();
     struct UserNode *uCurr = uHead;
@@ -998,30 +998,26 @@ void approveAndAssign() {
         }
         uCurr = uCurr->next;
     }
-
-    printf("\nBooking ID to Approve: ");
-    int bkId;
-    scanf("%d", &bkId);
-    printf("Mechanic ID to Assign: ");
-    int mId;
-    scanf("%d", &mId);
-
-    char mName[50] = "";
-    uCurr = uHead;
-    while (uCurr != NULL) {
-        if (uCurr->data.id == mId && uCurr->data.role == 3) {
-            strcpy(mName, uCurr->data.name);
-            break;
-        }
-        uCurr = uCurr->next;
+ printf("\nBooking ID to Approve: ");
+ int bkId;
+scanf("%d", &bkId);
+ printf("Mechanic ID to Assign: ");
+ int mId;
+scanf("%d", &mId);
+char mName[50] = "";
+ uCurr = uHead;
+ while (uCurr != NULL) {
+ if (uCurr->data.id == mId && uCurr->data.role == 3) {
+  strcpy(mName, uCurr->data.name);
+        break;
+       }
+   uCurr = uCurr->next;
     }
     freeUsers(uHead);
-
     if (strlen(mName) == 0) {
-        printf("[Error] Invalid Mechanic ID!\n");
+        printf("[Error] Invalid Mechanic ID!!!!!\n");
         return;
     }
-
     struct BookingNode *bHead = loadBookings();
     struct BookingNode *bCurr = bHead;
     int found = 0;
@@ -1033,13 +1029,13 @@ void approveAndAssign() {
             found = 1;
             break;
         }
-        bCurr = bCurr->next;
+ bCurr = bCurr->next;
     }
-    if (found) {
-        saveBookingsToFile(bHead);
-        printf("[Success] Booking %d assigned to %s!\n", bkId, mName);
-    } else {
-        printf("[Error] Booking ID not found!\n");
+ if (found) {
+ saveBookingsToFile(bHead);
+  printf("[Success] Booking %d assigned to %s!!!\n", bkId, mName);
+  } else {
+    printf("[Error] Booking ID not found!\n");
     }
     freeBookings(bHead);
 }
