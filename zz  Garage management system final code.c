@@ -862,17 +862,21 @@ while (curr != NULL) {
         printf("ID: %d | Customer: %s | %s (%s)\n",
                 curr->data.bookingId, curr->data.customerName,
                 curr->data.vehicleModel, curr->data.vehiclePlate);
+
         printf("Service: %s | Problem: %s | Status: %s\n",
-                curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
+                curr->data.serviceName, curr->data.problem,
+                getStatusText(curr->data.status));
+
         printf("------------------------------------------------\n");
-        }
+    }
+
     curr = curr->next;
 }
-if (!found) printf("No jobs assigned.\n");
-freeBookings(head);
-}
+ if (!found) printf("No jobs assigned.\n");
+ freeBookings(head);
+  }
 
-
+//maruf
 void updateJobStatus(int mechId) {
     struct BookingNode *head = loadBookings();
     printf("\nEnter Assigned Booking ID: ");
@@ -901,6 +905,7 @@ void updateJobStatus(int mechId) {
     if (!found) printf("[Error] Job not found under your ID!\n");
     freeBookings(head);
 }
+
 
 void addPartsToJob(int mechId) {
     struct PartNode *pHead = loadParts();
