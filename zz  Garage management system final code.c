@@ -905,84 +905,84 @@ void customerMenu(struct User u) {
 
 
 void addPartsToJob(int mechId) {
-    struct PartNode *pHead = loadParts();
-    struct PartNode *pCurr = pHead;
-    printf("\n--- AVAILABLE PARTS ---\n");
-    while (pCurr != NULL) {
-        printf("ID: %d | %s | %.2f Tk | Stock: %d\n",
-               pCurr->data.partId, pCurr->data.partName, pCurr->data.price, pCurr->data.stock);
-        pCurr = pCurr->next;
-    }
-
-    printf("\nBooking ID: ");
-    int bkId;
-    scanf("%d", &bkId);
-    printf("Part ID: ");
-    int pId;
-    scanf("%d", &pId);
-    printf("Quantity: ");
-    int qty;
-    scanf("%d", &qty);
-
-    float cost = 0;
-    int partOk = 0;
-    pCurr = pHead;
-    while (pCurr != NULL) {
-        if (pCurr->data.partId == pId && pCurr->data.stock >= qty && qty > 0) {
-            pCurr->data.stock -= qty;
-            cost = pCurr->data.price * qty;
-            partOk = 1;
-            break;
-        }
-        pCurr = pCurr->next;
-    }
-
-    if (partOk) {
-        struct BookingNode *bHead = loadBookings();
-        struct BookingNode *bCurr = bHead;
-        int jobOk = 0;
-        while (bCurr != NULL) {
-            if (bCurr->data.bookingId == bkId && bCurr->data.mechanicId == mechId) {
-                bCurr->data.partsBill += cost;
-                jobOk = 1;
-                break;
-            }
-            bCurr = bCurr->next;
-        }
-        if (jobOk) {
-            savePartsToFile(pHead);
-            saveBookingsToFile(bHead);
-            printf("[Success] %.2f Tk added to Booking %d!\n", cost, bkId);
-        } else {
-            printf("[Error] Booking not assigned to you!\n");
-        }
-        freeBookings(bHead);
-    } else {
-        printf("[Error] Invalid part or low stock!\n");
-    }
-    freeParts(pHead);
+struct PartNode *pHead = loadParts();
+struct PartNode *pCurr = pHead;
+printf("\n--- AVAILABLE PARTS ---\n");
+while (pCurr != NULL) {
+    printf("ID: %d | %s | %.2f Tk | Stock: %d\n",
+            pCurr->data.partId, pCurr->data.partName, pCurr->data.price, pCurr->data.stock);
+    pCurr = pCurr->next;
 }
 
-void employeeMenu(struct User u) {
-    int ch;
-    while (1) {
-        printf("\n=== MECHANIC PORTAL (%s) ===\n", u.name);
-        printf("1. View My Profile\n");
-        printf("2. Update Info (Password / Phone)\n");
-        printf("3. View My Assigned Jobs\n");
-        printf("4. Update Job Status\n");
-        printf("5. Add Used Spare Parts\n");
-        printf("0. Logout\nChoice: ");
-        scanf("%d", &ch);
+printf("\nBooking ID: ");
+int bkId;
+scanf("%d", &bkId);
+printf("Part ID: ");
+int pId;
+scanf("%d", &pId);
+printf("Quantity: ");
+int qty;
+scanf("%d", &qty);
 
-        if (ch == 1) viewProfile(u);
-        else if (ch == 2) updateInfoMenu(&u);
-        else if (ch == 3) viewMyJobs(u.id);
-        else if (ch == 4) updateJobStatus(u.id);
-        else if (ch == 5) addPartsToJob(u.id);
-        else if (ch == 0) break;
-        else printf("Invalid choice!\n");
+float cost = 0;
+int partOk = 0;
+pCurr = pHead;
+while (pCurr != NULL) {
+if (pCurr->data.partId == pId && pCurr->data.stock >= qty && qty > 0) {
+    pCurr->data.stock -= qty;
+    cost = pCurr->data.price * qty;
+    partOk = 1;
+    break;
+}
+    pCurr = pCurr->next;
+}
+
+if (partOk) {
+struct BookingNode *bHead = loadBookings();
+struct BookingNode *bCurr = bHead;
+int jobOk = 0;
+while (bCurr != NULL) {
+    if (bCurr->data.bookingId == bkId && bCurr->data.mechanicId == mechId) {
+        bCurr->data.partsBill += cost;
+        jobOk = 1;
+        break;
     }
+    bCurr = bCurr->next;S
+}
+if (jobOk) {
+    savePartsToFile(pHead);
+    saveBookingsToFile(bHead);
+    printf("[Success] %.2f Tk added to Booking %d!\n", cost, bkId);
+} else {
+    printf("[Error] Booking not assigned to you!\n");
+}
+freeBookings(bHead);
+} else {
+    printf("[Error] Invalid part or low stock!\n");
+}
+freeParts(pHead);
+}S
+
+  void employeeMenu(struct User u) {
+  int ch;
+    while (1) {
+    printf("\n=== MECHANIC PORTAL (%s) ===\n", u.name);
+     printf("1. View My Profile\n");
+     printf("2. Update Info (Password / Phone)\n");
+     printf("3. View My Assigned Jobs\n");
+     printf("4. Update Job Status\n");
+     printf("5. Add Used Spare Parts\n");
+    printf("0. Logout\nChoice: ");
+     scanf("%d", &ch);
+
+    if (ch == 1) viewProfile(u);
+     else if (ch == 2) updateInfoMenu(&u);
+    else if (ch == 3) viewMyJobs(u.id);
+    else if (ch == 4) updateJobStatus(u.id);
+     else if (ch == 5) addPartsToJob(u.id);
+     else if (ch == 0) break;
+     else printf("Invalid choice!\n");
+}
 }
 //sadakuzzamn
 // ==================== MANAGER & OWNER MODULES ====================
