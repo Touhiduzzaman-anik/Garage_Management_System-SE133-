@@ -355,38 +355,40 @@ void aboutUs() {
 
 // ==================== AUTH & PROFILE FUNCTIONS ====================
 //maruf
+
 int loginUser(struct User *loggedIn) {
-    char uname[30], pass[30], hashed[65];
-    printf("\n--- PORTAL LOGIN ---\n");
-    printf("Username: ");
-    scanf("%29s", uname);
-    printf("Password: ");
-    scanf("%29s", pass);
+char uname[30], pass[30], hashed[65];
+printf("\n--- PORTAL LOGIN ---\n");
+printf("Username: ");
+scanf("%29s", uname);
+printf("Password: ");
+scanf("%29s", pass);
+hashPassword(pass, hashed);
 
-    hashPassword(pass, hashed);
-
-    struct UserNode *head = loadUsers();
-    struct UserNode *curr = head;
-    while (curr != NULL) {
-        if (strcmp(curr->data.username, uname) == 0 && strcmp(curr->data.passwordHash, hashed) == 0) {
-            if (curr->data.isActive == 0) {
-                printf("\n[Error] Your account is blocked by Owner!\n");
-                freeUsers(head);
+struct UserNode *head = loadUsers();
+struct UserNode *curr = head;
+while (curr != NULL) {
+     if (strcmp(curr->data.username, uname) == 0 && strcmp(curr->data.passwordHash, hashed) == 0) {
+     if (curr->data.isActive == 0) {
+       printf("\n[Error] Your account is blocked by Owner!\n");
+          freeUsers(head);
                 return 0;
-            }
-            *loggedIn = curr->data;
-            freeUsers(head);
-            printf("\nLogin Successful! Welcome %s.\n", loggedIn->name);
-            return 1;
-        }
+         }
+        *loggedIn = curr->data;
+       freeUsers(head);
+       printf("\nLogin Successful! Welcome %s.\n", loggedIn->name);
+         return 1;
+           }
         curr = curr->next;
-    }
+     }
 
-    freeUsers(head);
-    printf("\n[Error] Wrong username or password!\n");
-    return 0;
+freeUsers(head);
+printf("\n[Error] Wrong username or password!\n");
+return 0;
 }
+
 //Anik
+
 void registerCustomer() {
     struct User u;
     char pass[30], pass2[30];
@@ -850,26 +852,27 @@ void customerMenu(struct User u) {
 // ==================== EMPLOYEE / MECHANIC MODULE ====================
 
 void viewMyJobs(int mechId) {
-    struct BookingNode *head = loadBookings();
-    struct BookingNode *curr = head;
-    int found = 0;
+struct BookingNode *head = loadBookings();
+struct BookingNode *curr = head;
+int found = 0;
 
-    printf("\n--- MY ASSIGNED JOBS ---\n");
-    while (curr != NULL) {
-        if (curr->data.mechanicId == mechId) {
-            found = 1;
-            printf("ID: %d | Customer: %s | %s (%s)\n",
-                   curr->data.bookingId, curr->data.customerName,
-                   curr->data.vehicleModel, curr->data.vehiclePlate);
-            printf("Service: %s | Problem: %s | Status: %s\n",
-                   curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
-            printf("------------------------------------------------\n");
+printf("\n--- MY ASSIGNED JOBS ---\n");
+while (curr != NULL) {
+    if (curr->data.mechanicId == mechId) {
+    found = 1;
+        rintf("ID: %d | Customer: %s | %s (%s)\n",
+                curr->data.bookingId, curr->data.customerName,
+                curr->data.vehicleModel, curr->data.vehiclePlate);
+        printf("Service: %s | Problem: %s | Status: %s\n",
+                curr->data.serviceName, curr->data.problem, getStatusText(curr->data.status));
+        printf("------------------------------------------------\n");
         }
-        curr = curr->next;
-    }
-    if (!found) printf("No jobs assigned.\n");
-    freeBookings(head);
+    curr = curr->next;
 }
+if (!found) printf("No jobs assigned.\n");
+freeBookings(head);
+}
+
 
 void updateJobStatus(int mechId) {
     struct BookingNode *head = loadBookings();
