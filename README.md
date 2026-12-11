@@ -1,216 +1,313 @@
-Online Garage Management System
+# Online Garage Management System
 
-A console-based Garage Management System developed in C as an
-academic Software Development Capstone Project. It helps manage
-customers, staff, service bookings, mechanic assignments, spare-parts
-inventory, payments, receipts, and customer feedback.
+A console-based **Online Garage Management System** developed in the **C programming language** for the **SE133 – Software Development Capstone Project**.
 
-The application uses role-based menus, singly linked lists, and
-text-file storage to manage its records.
-Table of Contents
-- Project Overview
-- User Roles and Features
-- Booking Workflow
-- Technologies and Concepts
-- Getting Started
-- Default Login Accounts
-- Data Storage
-- Input Validation
-- Project Structure
-- Security Notes and Limitations
-- Academic Information
-Project Overview
-The Online Garage Management System provides a simple way to coordinate
-common garage activities through a terminal.
-Main Objectives
-- Organize garage users according to their roles.
-- Manage customer service bookings.
-- Allow managers to approve bookings and assign mechanics.
-- Track the progress of service jobs.
-- Maintain a spare-parts inventory.
-- Record service payments and generate receipts.
-- Collect feedback from customers.
-User Roles and Features
-The system has four user roles. Each role has access to its own menu and
-operations.
-  Role                                Main Responsibilities
-  Owner                           Manage staff accounts, view users,
-block or unblock accounts, and view
-booking and financial reports.
+The program provides separate portals for the Owner, Manager, Mechanic, and Customer. It manages user accounts, service bookings, mechanic assignments, spare-parts inventory, job status, payments, receipts, and customer feedback using linked lists and text files.
 
-  Manager                         View bookings, approve service
-requests, assign mechanics, and
-manage spare-parts inventory.
+---
 
-  Mechanic                        View assigned jobs, update job
-progress, and add spare parts used
-for a job.
-Customer                        Register and log in, manage profile
-details, book services, track
-bookings, pay bills, view receipts,
-and submit feedback.
-Customer Features
-- Register a new customer account and log in.
-- View and update profile information.
-- Update phone number and password.
-- View available service packages.
-- Book a service using a saved vehicle or another vehicle.
-- Track booking status and view assigned mechanic details.
-- Pay a bill after the service is completed.
-- Generate a text receipt after successful payment.
-- Submit feedback for a completed booking.
-Manager Features
-- View service bookings.
-- Approve pending bookings.
-- Assign mechanics to approved bookings.
-- View spare-parts inventory.
-- Add new spare parts and restock existing parts.
-Mechanic Features
-- View profile information.
-- View jobs assigned by the Manager.
-- Update a job status to Working or Completed.
-- Add spare parts used for an assigned job.
-- View available spare parts and stock quantities.
-Owner Features
-- Hire Managers and Mechanics.
-- View Manager, Mechanic, and Customer accounts.
-- Block or unblock user accounts.
-- View all bookings.
-- View booking and financial reports.
-Booking Workflow
-A typical service booking follows this sequence:
-1. Customer: Creates a booking by selecting a service and providing
-   vehicle and problem details.
-2. Manager: Reviews the booking, approves it, and assigns a
-   mechanic.
-3. Mechanic: Works on the assigned job and updates its progress.
-4. Mechanic: Marks the job as completed when the work is finished.
-5. Customer: Pays the bill after completion and receives a text
-   receipt.
-6. Customer: Can submit feedback for the completed booking.
-Booking Status
-Status Code Status      Meaning
+## Table of Contents
 
-          1 Pending     The booking is waiting for approval.
-          2 Approved    The booking has been approved.
-          3 Working     The mechanic is working on the job.
-          4 Completed   The service job has been completed.
-          5 Cancelled   The booking has been cancelled.
-Technologies and Concepts
-  Area                   Used In The Project
-  Programming language   C
-Standard libraries     stdio.h, stdlib.h, string.h, ctype.h
-Data structures        Structures and singly linked lists
-File handling          Reading and writing local text files
-Program design         Functions and role-based menus
-Validation             Phone number, NID, and password checks
-Password handling      A custom password-hashing function
-Getting Started
-Requirements
-Before running the project, make sure you have:
-- A C compiler such as GCC.
-- A terminal or command prompt.
-- The project source file: garage_human_readable.c.
-1. Clone the Repository
+1. [Project Overview](#1-project-overview)
+2. [User Roles and Available Operations](#2-user-roles-and-available-operations)
+3. [Service Packages](#3-service-packages)
+4. [Booking Status](#4-booking-status)
+5. [Technologies and C Concepts](#5-technologies-and-c-concepts)
+6. [How to Compile and Run](#6-how-to-compile-and-run)
+7. [Default Login Accounts](#7-default-login-accounts)
+8. [Default Spare-Parts Data](#8-default-spare-parts-data)
+9. [Input Validation](#9-input-validation)
+10. [Data Files](#10-data-files)
+11. [Main Program Structure](#11-main-program-structure)
+12. [Developer Menu](#12-developer-menu)
+13. [Project Information](#13-project-information)
+14. [Notes and Limitations](#14-notes-and-limitations)
+
+---
+
+## 1. Project Overview
+
+The program starts with a main menu that provides these options:
+
+- Login to Portal
+- Create Customer Account
+- View Service Packages (Guest)
+- About Us (Group 2)
+- Exit
+
+After a successful login, the program opens a portal according to the logged-in user's role.
+
+### Main Modules
+
+- User login and customer registration
+- Profile viewing and updating
+- Service package viewing and booking
+- Customer booking history
+- Booking approval and mechanic assignment
+- Mechanic job tracking and status updates
+- Spare-parts inventory management
+- Service bill payment and text receipt generation
+- Customer feedback
+- Staff management and financial report
+
+## 2. User Roles and Available Operations
+
+The following operations are taken from the menus and functions in the C source file.
+
+### Owner Portal
+
+- View My Profile
+- Update Info (Password / Phone)
+- Hire New Manager / Mechanic
+- View All Managers
+- View All Mechanics
+- View All Customers (Users)
+- Block / Unblock User
+- View Financial Report
+- View All Bookings
+- Logout
+
+### Manager Portal
+
+- View My Profile
+- Update Info (Password / Phone)
+- View All Bookings
+- Approve Booking & Assign Mechanic
+- Manage Spare Parts Inventory
+- Logout
+
+The inventory menu provides these operations:
+
+- View Parts
+- Add Part
+- Restock
+
+### Mechanic Portal
+
+- View My Profile
+- Update Info (Password / Phone)
+- View My Assigned Jobs
+- Update Job Status
+- Add Used Spare Parts
+- Logout
+
+A mechanic can update an assigned job to **Working** or **Completed**. When spare parts are added to a booking, their cost is added to that booking's parts bill and the inventory quantity is reduced.
+
+### Customer Portal
+
+- View My Profile
+- Update Info (Password / Phone)
+- View Service Packages
+- Book a Service
+- View My Bookings
+- Pay Service Bill (.txt Receipt)
+- Give Feedback
+- Logout
+
+During service booking, a customer can choose the saved vehicle or enter another vehicle. The customer selects a service package and enters a short problem description.
+
+A customer can pay for their own booking after its status becomes **Completed**. After successful payment, the program creates a text receipt. Feedback is accepted for the customer's own completed booking.
+
+## 3. Service Packages
+
+The package names and prices below are displayed by the `viewPackages()` function.
+
+| Service Package | Bike (Tk) | Car (Tk) | Truck (Tk) |
+|---|---:|---:|---:|
+| Foam Wash | 300 | 600 | 1,200 |
+| Oil Change | 500 | 1,000 | 2,000 |
+| Brake Repair | 700 | 1,800 | 3,500 |
+| Full Engine Fix | 1,000 | 3,000 | 5,000 |
+
+**Vehicle selection:** The program offers Bike, Car, Truck, and Microbus as vehicle types. In the current booking-price calculation, Bike and Truck have their own rates; other vehicle types, including Microbus, use the Car rate.
+
+## 4. Booking Status
+
+The program uses these booking status values:
+
+| Status Code | Status |
+|---:|---|
+| 1 | Pending |
+| 2 | Approved |
+| 3 | Working |
+| 4 | Completed |
+| 5 | Cancelled |
+
+A new booking is initially saved with status **Pending**. The Manager's approval-and-assignment operation changes the booking status to **Approved** and stores the selected mechanic's ID and name. The Mechanic can then update the assigned job to **Working** or **Completed**.
+
+## 5. Technologies and C Concepts
+
+| Area | Used in the source code |
+|---|---|
+| Programming language | C |
+| Header files | `stdio.h`, `stdlib.h`, `string.h`, `ctype.h` |
+| User-defined types | `struct User`, `struct Booking`, `struct Part`, `struct Feedback` and node structures |
+| Data structures | Singly linked lists |
+| Dynamic memory | `malloc()` and `free()` |
+| File handling | `fopen()`, `fscanf()`, `fprintf()`, `fclose()`, `remove()` |
+| String handling | Functions from `string.h` |
+| Character checking | Functions from `ctype.h` |
+| Program organization | Functions and role-based menus |
+
+## 6. How to Compile and Run
+
+### Requirements
+
+- GCC compiler (or another compatible C compiler)
+- Terminal or command prompt
+- Source file: `garage_human_readable.c`
+
+### Step 1: Clone the Repository
+
+```bash
 git clone <your-repository-url>
-2. Open the Project Directory
+```
+
+### Step 2: Open the Project Folder
+
+```bash
 cd <project-folder>
-3. Compile the Program
+```
+
+### Step 3: Compile
+
+```bash
 gcc garage_human_readable.c -o garage
-4. Run the Program
-Linux / macOS
+```
+
+### Step 4: Run
+
+**Linux:**
+
+```bash
 ./garage
-Windows
+```
+
+**Windows:**
+
+```bash
 garage.exe
-If you are using PowerShell, you may need:
+```
+
+If you use PowerShell:
+
+```powershell
 .\garage.exe
-Note: Run the program from the project directory so that its text
-data files are created and read in the expected location.
+```
 
-Default Login Accounts
-When the application initializes its user data for the first time, it
-provides the following demonstration accounts:
+The program creates its initial user and spare-parts files when they do not already exist. Run the executable from the folder where you want the text data files to be stored.
 
-  Role       Username   Password
-  Owner      owner    owner123
-Manager    mod      mod123
-Mechanic   emp1     emp123
-Customer   user1    user123
-Important: These are sample credentials for project demonstration.
-Do not use them for real accounts or sensitive information.
+## 7. Default Login Accounts
 
-Data Storage
-The application stores records in local text files in the program's
-working directory.
-  File                                Purpose
-  users.txt                         User accounts, roles, profile
-information, and password hashes.
+The `setupDefaultData()` function creates these accounts when `users.txt` does not exist.
 
-  bookings.txt                      Booking details, assigned
-mechanics, job status, and bill
-information.
+| Role | Username | Password |
+|---|---|---|
+| Owner | `owner` | `owner123` |
+| Manager | `mod` | `mod123` |
+| Mechanic | `emp1` | `emp123` |
+| Customer | `user1` | `user123` |
 
-  parts.txt                         Spare-part names, prices, and stock
-quantities.
+These are demonstration credentials defined in the source code. The program does not recreate the default accounts if `users.txt` already exists.
 
-  feedbacks.txt                     Customer ratings and feedback
-comments.
-Receipt_<booking_id>.txt          Receipt generated for a booking
-after successful payment.
-Some files are initialized automatically when needed; others are created
-when the related feature is first used.
+## 8. Default Spare-Parts Data
 
-Keep the data files in the program's working directory. Back them up
-if you need to preserve the saved records.
-Input Validation
-The program applies the following validation rules:
-  Input                               Validation Rule
-  Customer phone number               Must contain exactly 11 digits and
-start with 01.
+When `parts.txt` does not exist, the program initializes it with the following records:
 
-  NID number                          Must contain 10, 13, or 17 digits.
-Password                            Must be at least 6 characters and
-contain at least one letter and one
-digit.
-The program also restricts certain actions according to booking
-ownership and status. For example, customers can pay only after a
-booking is completed and can submit feedback for their own completed
-bookings.
-Project Structure
-Garage-Management-System/
-│
-├── garage_human_readable.c    # Main C source code
-├── README.md                  # Project documentation
-│
-├── users.txt                  # Created/used at runtime
-├── bookings.txt               # Created/used at runtime
-├── parts.txt                  # Created/used at runtime
-├── feedbacks.txt              # Created when feedback is saved
-│
-└── Receipt_<booking_id>.txt   # Generated after successful payment
-The .txt data files and receipt files are generated or updated while
-the application runs; they do not need to be manually created before the
-first run.
-Security Notes and Limitations
-- This is a command-line academic project. It does not use a web
-  server or a database server.
-- Application records are stored in local text files.
-- The password-hashing function is a simple custom implementation for
-  demonstration and is not suitable for production security.
-- A real-world system should use a well-reviewed password-hashing
-  algorithm, such as Argon2id, bcrypt, or scrypt, with
-  appropriate salts and secure application design.
-- The default credentials should never be used for real accounts.
-Academic Information
-  Item         Details
-  Project      Online Garage Management System
-Course       SE133 -- Software Development Capstone Project
-Department   Software Engineering
-University   Daffodil International University
-Group        Group 2
-Contributors
-- Touhiduzzaman Anik
-- Sadakuzzaman
-- Maruf Billah
-  
-Online Garage Management System --- C Console Application
+| Part ID | Part Name | Price (Tk) | Initial Stock |
+|---:|---|---:|---:|
+| 501 | Engine_Oil | 1,500 | 20 |
+| 502 | Brake_Pad | 1,200 | 15 |
+| 503 | Air_Filter | 600 | 25 |
+| 504 | Spark_Plug | 900 | 10 |
+| 505 | Car_Battery | 6,500 | 8 |
+
+The Manager can add parts and restock existing parts. The Mechanic can add used spare parts to an assigned booking.
+
+## 9. Input Validation
+
+The following validation rules are implemented in the customer registration and related validation functions:
+
+| Field | Rule in the source code |
+|---|---|
+| Phone number | Exactly 11 digits and starts with `01` |
+| NID | 10, 13, or 17 digits |
+| Customer password | At least 6 characters, with at least one letter and one digit |
+| Customer username | Checked against existing usernames during registration |
+| Customer NID | Checked against existing NIDs during registration |
+
+The customer registration flow also asks the user to confirm the password. Names, addresses, vehicle models, and short comments are entered as single tokens; the program prompts users to use underscores (`_`) instead of spaces in several of these fields.
+
+## 10. Data Files
+
+The program uses local text files in its working directory.
+
+| File | Purpose in the program |
+|---|---|
+| `users.txt` | Stores user records, including role, account status, profile fields, and password hash. |
+| `bookings.txt` | Stores booking, vehicle, mechanic assignment, status, service bill, parts bill, and payment information. |
+| `parts.txt` | Stores spare-part IDs, names, prices, and stock quantities. |
+| `feedbacks.txt` | Stores booking ID, customer name, rating, and comment. |
+| `Receipt_<booking_id>.txt` | Generated receipt for a successfully paid booking. |
+
+The program loads and saves user, booking, and spare-parts records using linked lists and text-file operations. Feedback is appended to `feedbacks.txt`. A receipt filename is generated from the booking ID, for example `Receipt_1001.txt`.
+
+**Important:** Keep these data files in the program's working directory. Deleting them can remove saved application records.
+
+## 11. Main Program Structure
+
+The source file is organized into these main sections:
+
+| Section | Related functions |
+|---|---|
+| Structures | `User`, `UserNode`, `Booking`, `BookingNode`, `Part`, `PartNode`, `Feedback` |
+| Security and validation | `hashPassword()`, `isOnlyDigits()`, `isValidPhone()`, `isValidNID()`, `isValidPassword()` |
+| File and linked-list operations | `loadUsers()`, `saveUsersToFile()`, `loadBookings()`, `saveBookingsToFile()`, `loadParts()`, `savePartsToFile()` |
+| Authentication and profile | `loginUser()`, `registerCustomer()`, `viewProfile()`, `changePassword()`, `changePhone()` |
+| Customer module | `viewPackages()`, `bookService()`, `viewMyBookings()`, `payBill()`, `giveFeedback()` |
+| Mechanic module | `viewMyJobs()`, `updateJobStatus()`, `addPartsToJob()` |
+| Manager module | `viewAllBookings()`, `approveAndAssign()`, `manageInventory()` |
+| Owner module | `hireStaff()`, `viewUsersByRole()`, `blockUnblockUser()`, `viewIncomeReport()` |
+| Program entry | `main()` |
+
+## 12. Developer Menu
+
+The source code contains an additional developer menu. It is opened by entering `9999` at the main menu and then providing the developer key defined in the source code.
+
+The menu provides:
+
+1. View Raw User Hashes
+2. Factory Reset All `.txt` Files
+
+The developer key in the current source code is `DEV2026`. The factory-reset option removes `users.txt`, `bookings.txt`, `parts.txt`, and `feedbacks.txt`, then calls `setupDefaultData()` to initialize default user and parts data again.
+
+## 13. Project Information
+
+| Item | Details |
+|---|---|
+| Project Name | Online Garage Management System |
+| Course | SE133 – Software Development Capstone Project |
+| Department | Software Engineering |
+| University | Daffodil International University |
+| Group | Group 2 |
+| Supervisor | MD Shahdat Hosain (MSH) |
+
+### Group Members
+
+| Name | Student ID |
+|---|---|
+| Touhiduzzaman Anik | 253-35-091 |
+| Sadakuzzaman | 253-35-508 |
+| Maruf Billah | 253-35-220 |
+
+## 14. Notes and Limitations
+
+- This project is a terminal-based C application.
+- The program stores application data in local text files; the source code does not connect to an external database.
+- The `hashPassword()` function is a custom hash routine written in the project. It is not a production-grade password-hashing method and should not be used to protect real user accounts.
+- The developer menu and its factory-reset operation are present in the source code.
+- The README documents the behavior present in `garage_human_readable.c`; it does not describe features that are not implemented in that file.
+
+---
+
+**Online Garage Management System — Group 2, DIU SWE**
