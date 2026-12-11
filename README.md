@@ -1,4 +1,5 @@
 Online Garage Management System
+
 A console-based Garage Management System developed in C as an
 academic Software Development Capstone Project. It helps manage
 customers, staff, service bookings, mechanic assignments, spare-parts
@@ -211,4 +212,5 @@ Contributors
 - Touhiduzzaman Anik
 - Sadakuzzaman
 - Maruf Billah
+  
 Online Garage Management System --- C Console Application
