@@ -384,8 +384,7 @@ void aboutUs() {
   printf("\n[Error] Wrong username or password!\n");
   return 0;
   }
-
-//Anik
+//===================================== Anik ======================================================================
 
 void registerCustomer() {
     struct User u;
@@ -523,7 +522,7 @@ void viewProfile(struct User u) {
     printf("============================================\n");
 }
 
-//anik
+//====================================== anik ===========================================
 
 void changePassword(struct User *u) {
     char oldP[30], oldH[65], newP[30], newP2[30], newH[65];
@@ -704,7 +703,7 @@ void bookService(struct User u) {
     }
     freeBookings(head);
 }
-
+//=========================================== anik ======================================================
 void viewMyBookings(int userId) {
     struct BookingNode *head = loadBookings();
     struct BookingNode *curr = head;
